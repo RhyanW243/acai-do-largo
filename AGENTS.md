@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- Business data (address, contacts, hours, payments) lives only in `src/config/business.ts`; menu in `src/config/menu.ts`; gallery in `src/config/gallery.ts`. Components read from these, never hard-code them — the owner updates content in one place.
+- Order/cart and opening-hours logic are pure functions in `src/lib/order.ts` and `src/lib/hours.ts`, covered by `src/test/order.test.ts` — keeps the WhatsApp message testable.
+- Single dark theme; site sections are components in `src/components/site/`, composed in `src/routes/index.tsx` with hash anchors.
